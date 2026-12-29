@@ -1,6 +1,7 @@
 import { Router } from "express";
 import multer, { MulterError } from "multer";
 import { nanoid } from "nanoid";
+import { z } from "zod";
 import { createSession, getSession, getSessionByCode, setQuestionSet } from "../sessionStore.js";
 import { questionSetSchema } from "../questionSetSchema.js";
 import { questionSetJsonSchema } from "../questionSetJsonSchema.js";
@@ -113,7 +114,7 @@ apiRouter.put("/sessions/:id/question-set", (req, res) => {
       message: `Question set failed validation: ${parsed.error.issues
         .map((i) => `${i.path.join(".")}: ${i.message}`)
         .join("; ")}`,
-      details: parsed.error.flatten(),
+      details: z.flattenError(parsed.error),
     });
     return;
   }

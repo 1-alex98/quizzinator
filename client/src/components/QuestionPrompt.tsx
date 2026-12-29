@@ -106,12 +106,13 @@ export function QuestionPrompt({
 
   return (
     <Stack
-      alignItems="center"
-      justifyContent="center"
-      gap={isHost ? 2 : "clamp(6px, 1.2vh, 12px)"}
       sx={{
+        alignItems: "center",
+        justifyContent: "center",
+        gap: isHost ? 2 : "clamp(6px, 1.2vh, 12px)",
         width: "100%",
         minWidth: 0,
+
         // Only a filling image claims the parent's leftover space; text-only
         // prompts and the geo panel stay intrinsically sized, so they still
         // centre inside the screen / let the card shrink to its contents.
@@ -123,9 +124,9 @@ export function QuestionPrompt({
         // of the first answer option). The block keeps its content height; the
         // answer column below it is the part that gives.
         flex: fills ? "1 1 auto" : "0 0 auto",
-        minHeight: fills ? "auto" : 0,
-      }}
-    >
+
+        minHeight: fills ? "auto" : 0
+      }}>
       {isHost
         ? image
         : image && (
@@ -138,7 +139,12 @@ export function QuestionPrompt({
               <Fade in={imageOpen} unmountOnExit appear={false}>
                 {image}
               </Fade>
-              <Stack direction="row" gap={0.5} sx={{ flex: "0 0 auto" }}>
+              <Stack
+                direction="row"
+                sx={{
+                  gap: 0.5,
+                  flex: "0 0 auto"
+                }}>
                 {imageOpen && (
                   <Button
                     size="small"
@@ -166,10 +172,12 @@ export function QuestionPrompt({
       {declaredUrl && !imageUrl && (
         <Stack
           direction="row"
-          alignItems="center"
-          gap={0.75}
-          sx={{ flex: "0 0 auto", color: "text.secondary" }}
-        >
+          sx={{
+            alignItems: "center",
+            gap: 0.75,
+            flex: "0 0 auto",
+            color: "text.secondary"
+          }}>
           <AppIcon name="broken_image" fontSize="small" />
           <Typography variant="body2">This question&rsquo;s image could not be loaded.</Typography>
         </Stack>

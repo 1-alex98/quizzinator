@@ -52,8 +52,16 @@ export function DocsView() {
   return (
     // The game screens deliberately never scroll; a reference page has to.
     <Box sx={{ height: "100%", overflowY: "auto", px: { xs: 2, sm: 4 }, py: { xs: 3, sm: 5 } }}>
-      <Stack gap={4} sx={{ maxWidth: 900, mx: "auto", textAlign: "left" }}>
-        <Stack gap={1.5}>
+      <Stack
+        sx={{
+          gap: 4,
+          maxWidth: 900,
+          mx: "auto",
+          textAlign: "left"
+        }}>
+        <Stack sx={{
+          gap: 1.5
+        }}>
           <Button
             component={RouterLink}
             to="/admin"
@@ -74,7 +82,9 @@ export function DocsView() {
         </Stack>
 
         <Paper elevation={0} sx={{ p: 2.5, border: 1, borderColor: "divider" }}>
-          <Stack gap={1.5}>
+          <Stack sx={{
+            gap: 1.5
+          }}>
             <Typography variant="h4" component="h2">
               Writing one with an LLM
             </Typography>
@@ -82,7 +92,12 @@ export function DocsView() {
               Hand the schema to any model and paste the JSON it returns into the host screen. The copy button gives you
               the schema on its own; the prompt button wraps it in instructions that keep the reply to just the JSON.
             </Typography>
-            <Stack direction="row" gap={1.5} flexWrap="wrap">
+            <Stack
+              direction="row"
+              sx={{
+                gap: 1.5,
+                flexWrap: "wrap"
+              }}>
               <CopySchemaButton />
               <CopyButton
                 label="Copy LLM prompt"
@@ -110,7 +125,13 @@ export function DocsView() {
           <Typography color="error">Could not load the schema: {error}</Typography>
         )}
         {!schema && !error && (
-          <Stack direction="row" gap={1.5} alignItems="center" sx={{ color: "text.secondary" }}>
+          <Stack
+            direction="row"
+            sx={{
+              gap: 1.5,
+              alignItems: "center",
+              color: "text.secondary"
+            }}>
             <CircularProgress size={20} />
             <Typography>Loading the schema…</Typography>
           </Stack>
@@ -155,7 +176,11 @@ export function DocsView() {
 
             {example !== null && (
               <Section title="A complete example">
-                <Stack gap={1.5} alignItems="flex-start">
+                <Stack
+                  sx={{
+                    gap: 1.5,
+                    alignItems: "flex-start"
+                  }}>
                   <CopyButton
                     label="Copy example"
                     copiedLabel="Example copied"
@@ -225,8 +250,15 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <Stack gap={1.5} component="section">
-      <Stack direction="row" gap={1.5} alignItems="center">
+    <Stack component="section" sx={{
+      gap: 1.5
+    }}>
+      <Stack
+        direction="row"
+        sx={{
+          gap: 1.5,
+          alignItems: "center"
+        }}>
         {icon && <AppIcon name={icon} color="primary" />}
         <Typography variant="h3" component="h2">
           {title}
@@ -263,7 +295,12 @@ function FieldTable({
           {fields.map((field) => (
             <TableRow key={field.name}>
               <TableCell sx={{ whiteSpace: "nowrap", verticalAlign: "top" }}>
-                <Stack direction="row" gap={1} alignItems="center">
+                <Stack
+                  direction="row"
+                  sx={{
+                    gap: 1,
+                    alignItems: "center"
+                  }}>
                   <code>{field.name}</code>
                   {!required.has(field.name) && (
                     <Chip size="small" variant="outlined" label="optional" sx={{ height: 22, fontSize: "0.7rem" }} />

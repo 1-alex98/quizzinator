@@ -79,10 +79,15 @@ export function GeoMapInput({
 
       <Stack
         direction="row"
-        alignItems="center"
-        gap={1}
-        sx={{ position: "absolute", top: 12, left: 12, right: 12, zIndex: OVER_MAP }}
-      >
+        sx={{
+          alignItems: "center",
+          gap: 1,
+          position: "absolute",
+          top: 12,
+          left: 12,
+          right: 12,
+          zIndex: OVER_MAP
+        }}>
         {remainingSec !== null && (
           <Chip
             color="secondary"

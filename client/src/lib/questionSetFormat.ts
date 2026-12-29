@@ -12,7 +12,7 @@ export interface QuestionSetSchema {
   title?: string;
   description?: string;
   properties?: {
-    questions?: { items?: { anyOf?: JsonSchemaObject[] } };
+    questions?: { items?: { oneOf?: JsonSchemaObject[] } };
   };
   examples?: unknown[];
   [key: string]: unknown;
@@ -47,7 +47,7 @@ export function fetchQuestionSetSchema(): Promise<QuestionSetSchema> {
 
 /** The per-type question schemas, in the order the server declares them. */
 export function questionVariants(schema: QuestionSetSchema): JsonSchemaObject[] {
-  return schema.properties?.questions?.items?.anyOf ?? [];
+  return schema.properties?.questions?.items?.oneOf ?? [];
 }
 
 export function variantType(variant: JsonSchemaObject): string {

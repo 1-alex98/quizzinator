@@ -2,7 +2,7 @@
 # devDependencies available, then ship only production node_modules + the
 # compiled output in a small Alpine runtime image.
 
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 
 # Copy just the package manifests first so this layer (the slow one) is
@@ -18,13 +18,13 @@ RUN npm run build
 # Production node_modules only (no vitest/typescript/tsx/etc). Only the
 # server workspace's dependencies are needed at runtime - the client is
 # already a static bundle in client/dist.
-FROM node:20-alpine AS prod-deps
+FROM node:24-alpine AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY server/package.json server/package.json
 RUN npm ci --omit=dev --workspace=server
 
-FROM node:20-alpine AS runtime
+FROM node:24-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 # Container default differs from the local-dev default (3001, see

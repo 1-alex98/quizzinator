@@ -46,7 +46,7 @@ describe("QuestionPrompt", () => {
     expect(style.objectFit).toBe("contain");
     // And why the shadow can't be a box-shadow: see QuestionPrompt.
     expect(style.filter).toContain("drop-shadow");
-    expect(style.boxShadow).toBe("");
+    expect(style.boxShadow).toMatch(/none$/);
   });
 
   it("only claims the leftover space when there is an image to fill it", () => {
@@ -68,7 +68,8 @@ describe("QuestionPrompt", () => {
   it.each(["host", "mobile"] as const)("keeps a floor under the image frame (%s)", (variant) => {
     const { container } = render(<QuestionPrompt question={imageQuestion} variant={variant} />);
     const frame = (container.querySelector("img") as HTMLImageElement).parentElement as HTMLElement;
-    expect(getComputedStyle(frame).minHeight).toBe("min(20vh, 200px)");
+    // jsdom resolves min(20vh, 200px) against its own viewport.
+    expect(parseFloat(getComputedStyle(frame).minHeight)).toBeCloseTo(Math.min(window.innerHeight * 0.2, 200));
   });
 
   // The geo panel floats over the map the player has to tap, so it hugs its
@@ -77,7 +78,7 @@ describe("QuestionPrompt", () => {
     const { container } = render(<QuestionPrompt question={imageQuestion} variant="panel" />);
     const frame = (container.querySelector("img") as HTMLImageElement).parentElement as HTMLElement;
     expect(getComputedStyle(frame).flex).toBe("0 0 auto");
-    expect(getComputedStyle(frame).minHeight).toBe("0");
+    expect(getComputedStyle(frame).minHeight).toBe("0px");
   });
 
   // Sets written by an LLM routinely carry image URLs that 404, and a phone on

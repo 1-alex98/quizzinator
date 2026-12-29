@@ -58,9 +58,9 @@ export function Leaderboard({
             <Stack
               component="li"
               direction="row"
-              alignItems="center"
-              gap={{ xs: 1.5, sm: 2 }}
               sx={{
+                alignItems: "center",
+                gap: { xs: 1.5, sm: 2 },
                 position: "relative",
                 overflow: "hidden",
                 mb: 1,
@@ -68,12 +68,13 @@ export function Leaderboard({
                 py: { xs: 0.75, sm: 1.25 },
                 borderRadius: 3,
                 bgcolor: (t: Theme) => alpha(t.palette.background.paper, medal ? 0.95 : 0.6),
+
                 outline: (t: Theme) =>
                   player.id === highlightPlayerId ? `2px solid ${t.palette.primary.main}` : "none",
+
                 opacity: player.connected ? 1 : 0.45,
-                transition: "opacity 200ms",
-              }}
-            >
+                transition: "opacity 200ms"
+              }}>
               {/* Score bar behind the row: gives the standings a shape you can
                   read at a glance before the numbers resolve. */}
               <Box

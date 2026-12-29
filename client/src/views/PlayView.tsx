@@ -242,7 +242,9 @@ export function PlayView() {
     return (
       <Screen phaseKey="error">
         <AppIcon name="error" sx={{ fontSize: 64 }} color="error" />
-        <Typography color="text.secondary">{error}</Typography>
+        <Typography sx={{
+          color: "text.secondary"
+        }}>{error}</Typography>
       </Screen>
     );
   }
@@ -274,7 +276,9 @@ export function PlayView() {
       <Screen phaseKey="waiting">
         <OfflineChip online={online} />
         <AppIcon name="hourglass_top" sx={{ fontSize: 64 }} color="primary" />
-        <Typography variant="h4" color="text.secondary">
+        <Typography variant="h4" sx={{
+          color: "text.secondary"
+        }}>
           Waiting for the host to start…
         </Typography>
       </Screen>
@@ -304,7 +308,12 @@ export function PlayView() {
         gap="clamp(8px, 1.6vh, 16px)"
         sx={{ justifyContent: "space-between", px: 2, py: 2 }}
       >
-        <Stack alignItems="center" gap={1} sx={{ flex: "0 0 auto" }}>
+        <Stack
+          sx={{
+            alignItems: "center",
+            gap: 1,
+            flex: "0 0 auto"
+          }}>
           <OfflineChip online={online} />
           <CountdownRing
             remainingSec={remainingSec ?? question.timeLimitSec}
@@ -319,9 +328,14 @@ export function PlayView() {
             outside that box on purpose - the one control a player must always
             be able to reach can't be the thing that scrolled off. */}
         <Stack
-          alignItems="center"
-          sx={{ flex: "0 1 auto", minHeight: 0, overflowY: "auto", width: "100%", py: 0.5 }}
-        >
+          sx={{
+            alignItems: "center",
+            flex: "0 1 auto",
+            minHeight: 0,
+            overflowY: "auto",
+            width: "100%",
+            py: 0.5
+          }}>
           <AnswerInput
             question={question.question}
             value={answerValue}
@@ -361,7 +375,9 @@ export function PlayView() {
       <Screen phaseKey="between">
         <OfflineChip online={online} />
         <AppIcon name="tv" sx={{ fontSize: 64 }} color="primary" />
-        <Typography variant="h4" color="text.secondary">
+        <Typography variant="h4" sx={{
+          color: "text.secondary"
+        }}>
           Scores are on the big screen…
         </Typography>
       </Screen>

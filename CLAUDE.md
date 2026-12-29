@@ -144,7 +144,7 @@ yet in this scaffold.
 ## Question set authoring (decided)
 
 The format is **published as a JSON Schema at `GET /api/question-set-schema`,
-generated from the zod schema** (`zod-to-json-schema` over the `.describe()`
+generated from the zod schema** (zod's own `z.toJSONSchema` over the `.describe()`
 annotations in `questionSetSchema.ts`) rather than written by hand. The whole
 point of the document is that JSON built to it imports without an error,
 which it can only guarantee if it *is* the validator; a hand-maintained copy
@@ -303,7 +303,8 @@ requirements:
   second-rate reimplementation of MUI. It costs ~80kB gzipped
   (132kB → 212kB of gzipped JS), paid once on join over venue wifi and
   cached after; the confetti library is lazily imported so it stays off
-  that first load. Icons stay on the Material Symbols Rounded *font*
+  that first load. Since MUI 9, layout goes in `sx` only: `alignItems`, `gap`,
+  `color` etc. are no longer props on `Stack`/`Typography`. Icons stay on the Material Symbols Rounded *font*
   (loaded from Google Fonts, wrapped by `components/AppIcon.tsx`) rather
   than `@mui/icons-material`, which would ship SVG components for a handful
   of glyphs. What is left in `client/src/styles.css` is only what a
@@ -311,6 +312,8 @@ requirements:
   Leaflet's imperatively-created DOM.
 - **Testing**: Vitest in both workspaces (+ Supertest for the Express API,
   Testing Library for React components).
+- **Node 24 LTS** in Docker and CI. Node 20 is EOL and too old for the current
+  jsdom/vitest/nanoid; `engines` in the root `package.json` has the exact range.
 - **CI**: GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, lint
   (`tsc --noEmit`), test, and build on every push/PR. A separate workflow
   (`.github/workflows/docker-publish.yml`) builds and pushes the Docker
@@ -323,7 +326,7 @@ requirements:
 
 Docker, not a PaaS. A single minimal multi-stage `Dockerfile` at the repo
 root builds the client (Vite) and server (`tsc`), then produces a small
-runtime image (e.g. `node:20-alpine`) containing only `node_modules`
+runtime image (e.g. `node:24-alpine`) containing only `node_modules`
 (production deps), the compiled server `dist/`, and the built
 `client/dist`, running `node server/dist/index.js` as its entrypoint.
 `PORT` is read from the environment; it defaults to `3001` if unset,
@@ -372,7 +375,7 @@ client/
     lib/questionSetFormat.ts # fetches the published schema; builds the LLM prompts
     lib/celebrate.ts       # lazily-imported confetti, no-op if reduced motion
     styles.css            # only what MUI can't own: icon font axes + Leaflet
-Dockerfile              # multi-stage build -> small node:20-alpine runtime image
+Dockerfile              # multi-stage build -> small node:24-alpine runtime image
 .dockerignore
 .github/workflows/ci.yml # lint/test/build, then build+push the Docker image to GHCR
 ```
