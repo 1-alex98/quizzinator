@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "engines": {
-    "node": ">=20"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "workspaces": [
     "server",
@@ -17,6 +17,6 @@
     "lint": "npm run lint --workspace=server && npm run lint --workspace=client"
   },
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "concurrently": "^10.1.0"
   }
 }

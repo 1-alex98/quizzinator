@@ -38,7 +38,13 @@ function CorrectAnswer({ question, correctAnswer }: { question: CardQuestion; co
     return (
       <>
         <Label>{acceptedAnswers.length > 1 ? "Accepted answers" : "Accepted answer"}</Label>
-        <Stack direction="row" gap={1} flexWrap="wrap" sx={{ mt: 0.5 }}>
+        <Stack
+          direction="row"
+          sx={{
+            gap: 1,
+            flexWrap: "wrap",
+            mt: 0.5
+          }}>
           {acceptedAnswers.map((accepted) => (
             <Chip key={accepted} color="success" variant="outlined" label={accepted} sx={{ fontSize: "1.05rem", height: 38 }} />
           ))}
@@ -117,13 +123,12 @@ export function RevealAnswerCard({
     <Paper elevation={6} className="reveal-answer" sx={{ width: "100%", overflow: "hidden", textAlign: "left" }}>
       <Stack
         direction="row"
-        alignItems="center"
-        gap={2}
         sx={{
+          alignItems: "center",
+          gap: 2,
           p: { xs: 2, sm: 2.5 },
-          bgcolor: (t: Theme) => alpha(t.palette.success.main, 0.12),
-        }}
-      >
+          bgcolor: (t: Theme) => alpha(t.palette.success.main, 0.12)
+        }}>
         <Box
           aria-hidden
           sx={{

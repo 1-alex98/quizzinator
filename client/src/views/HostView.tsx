@@ -152,7 +152,9 @@ export function HostView() {
       <Screen phaseKey="error">
         <AppIcon name="error" sx={{ fontSize: 72 }} color="error" />
         <Typography variant="h2">Couldn't load session</Typography>
-        <Typography color="text.secondary">{error}</Typography>
+        <Typography sx={{
+          color: "text.secondary"
+        }}>{error}</Typography>
       </Screen>
     );
   }
@@ -161,7 +163,9 @@ export function HostView() {
     return (
       <Screen phaseKey="loading">
         <AppIcon name="cast" sx={{ fontSize: 72 }} color="primary" />
-        <Typography color="text.secondary">Connecting…</Typography>
+        <Typography sx={{
+          color: "text.secondary"
+        }}>Connecting…</Typography>
       </Screen>
     );
   }
@@ -195,7 +199,12 @@ export function HostView() {
         {/* The room is still holding their phones at this point: "play again"
             reuses this session, so everyone stays joined and the code on the
             wall keeps working. Only a different question set needs /admin. */}
-        <Stack direction={{ xs: "column", sm: "row" }} gap={2} alignItems="center">
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          sx={{
+            gap: 2,
+            alignItems: "center"
+          }}>
           <Button size="large" onClick={playAgain} startIcon={<AppIcon name="replay" />}>
             New game, same questions
           </Button>
@@ -230,10 +239,12 @@ export function HostView() {
       >
         <Stack
           direction="row"
-          alignItems="center"
-          justifyContent="space-between"
-          sx={{ flex: "0 0 auto", width: "100%" }}
-        >
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between",
+            flex: "0 0 auto",
+            width: "100%"
+          }}>
           <Chip
             color="primary"
             variant="outlined"
@@ -248,10 +259,18 @@ export function HostView() {
 
         <QuestionPrompt question={question.question} variant="host" />
 
-        <Stack alignItems="center" gap={1.5} sx={{ flex: "0 0 auto", width: "min(100%, 640px)" }}>
+        <Stack
+          sx={{
+            alignItems: "center",
+            gap: 1.5,
+            flex: "0 0 auto",
+            width: "min(100%, 640px)"
+          }}>
           {progress && (
             <>
-              <Typography color="text.secondary">
+              <Typography sx={{
+                color: "text.secondary"
+              }}>
                 {progress.answered} / {progress.total} answered
               </Typography>
               <LinearProgress
@@ -278,11 +297,14 @@ export function HostView() {
             answer and the standings are both "what everyone looks at now". */}
         <Stack
           direction={{ xs: "column", md: "row" }}
-          gap={3}
-          alignItems="center"
-          justifyContent="center"
-          sx={{ width: "100%", minHeight: 0, flex: 1 }}
-        >
+          sx={{
+            gap: 3,
+            alignItems: "center",
+            justifyContent: "center",
+            width: "100%",
+            minHeight: 0,
+            flex: 1
+          }}>
           <Box sx={{ flex: 1, maxWidth: 680, width: "100%" }}>
             <QuestionRevealDetail question={question.question} revealed={revealed} players={players} />
           </Box>
@@ -302,7 +324,11 @@ export function HostView() {
 
   return (
     <Screen phaseKey="lobby" gap={2} sx={{ justifyContent: "space-between" }}>
-      <Stack alignItems="center" gap={1}>
+      <Stack
+        sx={{
+          alignItems: "center",
+          gap: 1
+        }}>
         <ConnectionWarning online={online} />
         <Typography variant="h2">Join the quiz</Typography>
         {/* A real anchor, not styled text: on a laptop plugged into the TV the
@@ -312,20 +338,36 @@ export function HostView() {
           href={joinUrl}
           target="_blank"
           rel="noopener noreferrer"
-          color="text.secondary"
           underline="hover"
-          sx={{ wordBreak: "break-all" }}
-        >
+          sx={{
+            color: "text.secondary",
+            wordBreak: "break-all"
+          }}>
           {joinUrl}
         </Link>
       </Stack>
 
-      <Stack direction={{ xs: "column", sm: "row" }} gap={4} alignItems="center" justifyContent="center">
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        sx={{
+          gap: 4,
+          alignItems: "center",
+          justifyContent: "center"
+        }}>
         <Paper className="join-qr" elevation={8} sx={{ p: 2, lineHeight: 0, bgcolor: "#ffffff" }}>
           <QRCodeSVG value={joinUrl} size={220} marginSize={2} />
         </Paper>
-        <Stack alignItems="center" gap={0.5}>
-          <Typography color="text.secondary" sx={{ letterSpacing: "0.18em", textTransform: "uppercase" }}>
+        <Stack
+          sx={{
+            alignItems: "center",
+            gap: 0.5
+          }}>
+          <Typography
+            sx={{
+              color: "text.secondary",
+              letterSpacing: "0.18em",
+              textTransform: "uppercase"
+            }}>
             Code
           </Typography>
           <Typography
@@ -337,12 +379,25 @@ export function HostView() {
         </Stack>
       </Stack>
 
-      <Stack alignItems="center" gap={2} sx={{ width: "100%", minHeight: 0 }}>
-        <Typography color="text.secondary">
+      <Stack
+        sx={{
+          alignItems: "center",
+          gap: 2,
+          width: "100%",
+          minHeight: 0
+        }}>
+        <Typography sx={{
+          color: "text.secondary"
+        }}>
           {players.length} player{players.length === 1 ? "" : "s"} joined
         </Typography>
         <PlayerChips players={players} />
-        <Stack direction="row" gap={2} alignItems="center">
+        <Stack
+          direction="row"
+          sx={{
+            gap: 2,
+            alignItems: "center"
+          }}>
           <Button size="large" onClick={startQuiz} startIcon={<AppIcon name="play_arrow" />}>
             Start quiz
           </Button>
@@ -354,7 +409,14 @@ export function HostView() {
         {/* Writing the next quiz usually happens while this lobby is already
             up on the TV, so the format is one click away from here: copy the
             schema, paste it into an LLM, paste the JSON back on /admin. */}
-        <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap" justifyContent="center">
+        <Stack
+          direction="row"
+          sx={{
+            gap: 1,
+            alignItems: "center",
+            flexWrap: "wrap",
+            justifyContent: "center"
+          }}>
           <CopySchemaButton size="small" sx={{ minHeight: 40, py: 0.5 }} />
           <Button
             component={RouterLink}
@@ -407,7 +469,9 @@ function PlayerChips({ players }: { players: PublicPlayer[] }) {
       ))}
       {hidden > 0 && (
         <Box component="li" className="list-more" sx={{ alignSelf: "center", opacity: 0.7 }}>
-          <Typography component="span" fontStyle="italic">
+          <Typography component="span" sx={{
+            fontStyle: "italic"
+          }}>
             +{hidden} more
           </Typography>
         </Box>

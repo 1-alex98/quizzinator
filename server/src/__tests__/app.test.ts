@@ -132,7 +132,7 @@ describe("GET /api/question-set-schema", () => {
 
     expect(res.status).toBe(200);
     expect(res.body.$schema).toBe("http://json-schema.org/draft-07/schema#");
-    const variants = res.body.properties.questions.items.anyOf as Array<{
+    const variants = res.body.properties.questions.items.oneOf as Array<{
       properties: { type: { const: string } };
     }>;
     expect(variants.map((v) => v.properties.type.const).sort()).toEqual([

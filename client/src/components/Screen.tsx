@@ -22,21 +22,22 @@ export function Screen({
   return (
     <Fade in key={phaseKey} timeout={{ enter: 320, exit: 0 }} appear>
       <Stack
-        alignItems="center"
-        justifyContent="center"
-        gap={gap}
         sx={{
+          alignItems: "center",
+          justifyContent: "center",
+          gap: gap,
           height: "100%",
           width: "100%",
           px: 3,
           py: 4,
           textAlign: "center",
+
           // Belt-and-braces against a long question list or player list
           // pushing content off-screen on a short phone viewport.
           overflow: "hidden",
-          ...sx,
-        }}
-      >
+
+          ...sx
+        }}>
         {children}
       </Stack>
     </Fade>

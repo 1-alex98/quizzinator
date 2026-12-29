@@ -7,7 +7,7 @@
 // without an error, which it can only do if it describes the validator the
 // upload will actually be run through. A hand-maintained copy would be one
 // forgotten edit away from telling authors something the server rejects.
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 import { questionSetSchema } from "./questionSetSchema.js";
 
 /** A complete, valid set - one question of each type - to anchor the format for a reader or an LLM. */
@@ -61,10 +61,13 @@ let cached: Record<string, unknown> | null = null;
 
 export function questionSetJsonSchema(): Record<string, unknown> {
   if (cached) return cached;
-  // Inlined ($refStrategy "none") and un-named on purpose: the document is
+  // Inlined (`reused: "inline"`) and un-named on purpose: the document is
   // read top-to-bottom by a human or pasted whole into a chat, where a web of
   // $refs into a definitions block costs more than the repetition saves.
-  const generated = zodToJsonSchema(questionSetSchema, { $refStrategy: "none" }) as Record<string, unknown>;
+  const generated = z.toJSONSchema(questionSetSchema, {
+    target: "draft-07",
+    reused: "inline",
+  }) as Record<string, unknown>;
 
   cached = {
     $schema: "http://json-schema.org/draft-07/schema#",

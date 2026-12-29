@@ -13,7 +13,7 @@ const SCHEMA: QuestionSetSchema = {
   properties: {
     questions: {
       items: {
-        anyOf: [
+        oneOf: [
           {
             type: "object",
             properties: {

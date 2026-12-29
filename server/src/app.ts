@@ -23,7 +23,7 @@ export function createApp(): Express {
   // In production the client is pre-built and served as static assets by
   // this same Node process (single Render web service, no separate FE host).
   app.use(express.static(clientDist));
-  app.get("*", (req, res, next) => {
+  app.get("/{*path}", (req, res, next) => {
     if (req.path.startsWith("/api")) {
       next();
       return;

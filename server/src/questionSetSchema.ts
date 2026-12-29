@@ -117,7 +117,7 @@ export const questionSchema = z
     if (question.type !== "multiple-choice") return;
     if (question.correctIndex >= question.options.length) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["correctIndex"],
         message: `must be between 0 and ${question.options.length - 1} (there are ${question.options.length} options)`,
       });

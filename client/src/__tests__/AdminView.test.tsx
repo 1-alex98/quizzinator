@@ -8,7 +8,7 @@ const fetchMock = vi.fn();
 // The screen loads the published question set schema on mount, for the
 // "have an AI write it" links. It isn't part of any flow tested here, so it
 // is answered separately rather than eating a queued response.
-const SCHEMA_STUB = { properties: { questions: { items: { anyOf: [] } } }, examples: [] };
+const SCHEMA_STUB = { properties: { questions: { items: { oneOf: [] } } }, examples: [] };
 
 function stubFetch(...responses: unknown[]) {
   const queue = [...responses];

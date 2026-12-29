@@ -145,10 +145,12 @@ export function AdminView() {
 
       <Stack
         direction={{ xs: "column", md: "row" }}
-        gap={2}
-        alignItems="stretch"
-        sx={{ width: "100%", maxWidth: 1040 }}
-      >
+        sx={{
+          gap: 2,
+          alignItems: "stretch",
+          width: "100%",
+          maxWidth: 1040
+        }}>
         <OptionCard
           icon="upload_file"
           title="Upload a question set"
@@ -212,7 +214,11 @@ export function AdminView() {
         elevation={0}
         sx={{ width: "100%", maxWidth: 1040, p: 2.5, border: 1, borderColor: "divider" }}
       >
-        <Stack gap={2} alignItems="center">
+        <Stack
+          sx={{
+            gap: 2,
+            alignItems: "center"
+          }}>
           <Typography variant="h4" component="h2">
             Don&rsquo;t have one? Have an AI write it
           </Typography>
@@ -228,7 +234,13 @@ export function AdminView() {
             onChange={(e) => setTopic(e.target.value)}
             sx={{ width: "min(100%, 380px)" }}
           />
-          <Stack direction={{ xs: "column", sm: "row" }} gap={1.5} flexWrap="wrap" justifyContent="center">
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            sx={{
+              gap: 1.5,
+              flexWrap: "wrap",
+              justifyContent: "center"
+            }}>
             <GeminiPromptButton schema={schema} topic={topic.trim() || undefined} />
             <CopyPromptButton topic={topic.trim() || undefined} />
             <Button

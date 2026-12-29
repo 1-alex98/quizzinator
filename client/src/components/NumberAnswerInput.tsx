@@ -15,7 +15,13 @@ export function NumberAnswerInput({
   onChange: (value: number) => void;
 }) {
   return (
-    <Stack alignItems="center" gap={1} sx={{ width: "100%", maxWidth: 360 }}>
+    <Stack
+      sx={{
+        alignItems: "center",
+        gap: 1,
+        width: "100%",
+        maxWidth: 360
+      }}>
       <Typography
         component="div"
         sx={{ color: "secondary.main", fontSize: "3rem", fontWeight: 700, lineHeight: 1.1 }}
@@ -38,11 +44,20 @@ export function NumberAnswerInput({
         }}
         onChange={(_event, next) => onChange(Array.isArray(next) ? next[0] : next)}
       />
-      <Stack direction="row" justifyContent="space-between" sx={{ width: "100%" }}>
-        <Typography variant="body2" color="text.secondary">
+      <Stack
+        direction="row"
+        sx={{
+          justifyContent: "space-between",
+          width: "100%"
+        }}>
+        <Typography variant="body2" sx={{
+          color: "text.secondary"
+        }}>
           {question.min}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{
+          color: "text.secondary"
+        }}>
           {question.max}
         </Typography>
       </Stack>
